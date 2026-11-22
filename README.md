@@ -4,7 +4,7 @@ This is a frozen snapshot taken on 2026-11-22 of the HURDAT2 version released on
 
 ## What stands out
 
-Since 1966, when weather satellites began watching the whole basin, only one in five Atlantic named storms became a major hurricane (Category 3 or higher): 160 of 793, or 20.2%. Yet those 160 storms produced 58.8% of all the accumulated cyclone energy of 1966-2025. A season's energy, and much of its danger, comes from a handful of storms.
+Since 1966, when weather satellites began watching the whole basin, only one in five Atlantic named storms became a major hurricane (Category 3 or higher): 160 of 793, or 20.2%. Yet those 160 storms produced 58.8% of all the accumulated cyclone energy of 1966-2025. Much of a season's energy comes from a handful of storms. The share is a 60-year average, not a constant: major hurricanes were 16.4% of named storms and 48.0% of ACE in 1966–1995, against 22.8% and 65.5% in 1996–2025.
 
 ## Data
 

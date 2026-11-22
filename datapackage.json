@@ -1,0 +1,102 @@
+{
+  "name": "atlantic-hurricanes",
+  "title": "Atlantic Hurricanes 1851-2025 (NOAA HURDAT2)",
+  "description": "Every known Atlantic tropical and subtropical cyclone from 1851 to 2025, from the NOAA National Hurricane Center's best-track database (HURDAT2, version of 23 September 2026). Three tables: one row per storm (peak wind, lowest pressure, peak Saffir-Simpson category, accumulated cyclone energy), one row per season (named storms, hurricanes, major hurricanes, ACE) and the full six-hourly track. Counts before satellites (about 1966) miss short-lived and remote storms, so long-run trends in counts are not like-for-like.",
+  "status": "structured",
+  "version": "2025.0.0",
+  "licenses": [
+    {
+      "name": "US-PD",
+      "title": "Public domain: a work of the US federal government (NOAA National Hurricane Center). NHC: \"The information on government servers are in the public domain, unless specifically annotated otherwise, and may be used freely by the public.\"",
+      "path": "https://www.nhc.noaa.gov/disclaimer.shtml"
+    }
+  ],
+  "sources": [
+    {
+      "title": "NOAA National Hurricane Center - Atlantic hurricane database (HURDAT2) 1851-2025, file hurdat2-1851-2025-092326.txt",
+      "path": "https://www.nhc.noaa.gov/data/hurdat/hurdat2-1851-2025-092326.txt"
+    },
+    {
+      "title": "NOAA National Hurricane Center - Data archive, Best Track Data (HURDAT2)",
+      "path": "https://www.nhc.noaa.gov/data/#hurdat"
+    },
+    {
+      "title": "Landsea and Franklin - The revised Atlantic hurricane database (HURDAT2) format description (April 2022)",
+      "path": "https://www.nhc.noaa.gov/data/hurdat/hurdat2-format-atl-1851-2021.pdf"
+    }
+  ],
+  "upkeep": { "mode": "frozen", "snapshot": "2026-11-22" },
+  "resources": [
+    {
+      "path": "data/seasons.csv",
+      "name": "seasons",
+      "title": "Atlantic hurricane seasons, 1851-2025",
+      "mediatype": "text/csv",
+      "format": "csv",
+      "encoding": "utf-8",
+      "schema": {
+        "fields": [
+          { "name": "year", "type": "year", "description": "Season year, taken from the HURDAT2 storm identifier." },
+          { "name": "named_storms", "type": "integer", "description": "Storms that reached tropical storm, subtropical storm or hurricane status (winds of 34 kt or more) at any point." },
+          { "name": "hurricanes", "type": "integer", "description": "Storms that reached hurricane status (tropical, winds of 64 kt or more) at any point." },
+          { "name": "major_hurricanes", "type": "integer", "description": "Hurricanes that reached Category 3 or higher (96 kt or more while a hurricane)." },
+          { "name": "ace", "type": "number", "description": "Accumulated cyclone energy, in units of 10^4 kt^2: sum of squared six-hourly maximum winds (00, 06, 12, 18 UTC) while a storm was a tropical storm, subtropical storm or hurricane with winds of 34 kt or more, divided by 10,000. Rounded to 4 decimals." }
+        ],
+        "primaryKey": ["year"]
+      }
+    },
+    {
+      "path": "data/storms.csv",
+      "name": "storms",
+      "title": "Atlantic storms, one row per storm",
+      "mediatype": "text/csv",
+      "format": "csv",
+      "encoding": "utf-8",
+      "schema": {
+        "fields": [
+          { "name": "storm_id", "type": "string", "description": "HURDAT2 identifier: AL + cyclone number + season year, e.g. AL092021." },
+          { "name": "name", "type": "string", "description": "Storm name, or UNNAMED (all storms before 1950 and some later ones)." },
+          { "name": "year", "type": "integer", "description": "Season year, from the identifier." },
+          { "name": "start_date", "type": "date", "description": "Date (UTC) of the first best-track record, at any status (may be a depression, low or wave)." },
+          { "name": "end_date", "type": "date", "description": "Date (UTC) of the last best-track record, at any status (may be extratropical)." },
+          { "name": "max_wind_kt", "type": "integer", "description": "Highest maximum sustained (1-minute) wind in knots in any record, at any status including extratropical. Empty if never assigned (some 1967 depressions)." },
+          { "name": "min_pressure_mb", "type": "integer", "description": "Lowest central pressure in millibars in any record. Empty if no pressure was recorded (common before 1979)." },
+          { "name": "peak_status", "type": "string", "description": "Highest classification reached: HU (hurricane), TS (tropical storm), SS (subtropical storm), TD (tropical depression), SD (subtropical depression), or other (only lows, waves, disturbances or extratropical).", "constraints": { "enum": ["HU", "TS", "SS", "TD", "SD", "other"] } },
+          { "name": "peak_category", "type": "integer", "description": "Peak Saffir-Simpson category (1-5) from the highest wind while at hurricane status: 64-82 kt = 1, 83-95 = 2, 96-112 = 3, 113-136 = 4, 137+ = 5. Empty if never a hurricane." },
+          { "name": "ace", "type": "number", "description": "This storm's accumulated cyclone energy in 10^4 kt^2 (same definition as seasons.ace). Rounded to 4 decimals." }
+        ],
+        "primaryKey": ["storm_id"]
+      }
+    },
+    {
+      "path": "data/track.csv",
+      "name": "track",
+      "title": "Six-hourly best track, every storm",
+      "mediatype": "text/csv",
+      "format": "csv",
+      "encoding": "utf-8",
+      "schema": {
+        "fields": [
+          { "name": "storm_id", "type": "string", "description": "HURDAT2 identifier; joins to storms.storm_id." },
+          { "name": "datetime", "type": "datetime", "description": "Time of the best-track fix, UTC. Mostly 00, 06, 12 and 18 UTC; other times mark landfalls and intensity peaks." },
+          { "name": "record_identifier", "type": "string", "description": "HURDAT2 record identifier: L landfall, C closest approach to a coast, G genesis, I intensity peak, P pressure minimum, R rapid change detail, S status change, T extra track detail, W wind maximum. Empty for routine fixes. NHC's format guide says landfalls (L) are marked for all continental US landfalls in 1851-1970 and 1991 onward, and international landfalls only in 1951-1970 and 1991 onward. This file also has L records for 1971-1975 (reanalysed in 2026), none for 1976-1982 and only a few for 1983-1990, so landfall marks are incomplete." },
+          { "name": "status", "type": "string", "description": "System status: TD, TS, HU, EX (extratropical), SD, SS, LO (low), WV (tropical wave), DB (disturbance).", "constraints": { "enum": ["TD", "TS", "HU", "EX", "SD", "SS", "LO", "WV", "DB"] } },
+          { "name": "latitude", "type": "number", "description": "Latitude of the centre, degrees north (negative = south)." },
+          { "name": "longitude", "type": "number", "description": "Longitude of the centre, degrees east (negative = west)." },
+          { "name": "max_wind_kt", "type": "integer", "description": "Maximum sustained 1-minute wind at 10 m, knots. Nearest 10 kt for 1851-1885, nearest 5 kt from 1886. Empty if not assigned." },
+          { "name": "min_pressure_mb", "type": "integer", "description": "Minimum central pressure, millibars. Empty if missing." }
+        ],
+        "primaryKey": ["storm_id", "datetime"]
+      }
+    }
+  ],
+  "views": [
+    {
+      "name": "ace-by-season",
+      "title": "Accumulated cyclone energy by Atlantic season, 1851-2025",
+      "resources": ["seasons"],
+      "specType": "simple",
+      "spec": { "type": "line", "group": "year", "series": ["ace"] }
+    }
+  ]
+}

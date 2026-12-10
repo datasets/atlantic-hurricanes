@@ -1,3 +1,7 @@
+Atlantic tropical and subtropical cyclones, with storm summaries, seasonal totals and six-hourly tracks. Frozen NOAA HURDAT2 release, September 2026, covering 1851–2025. Earlier records miss storms, so long-run counts are not directly comparable.
+
+## Coverage and sources
+
 Every known Atlantic tropical and subtropical cyclone from 1851 to 2025, from the NOAA National Hurricane Center's best-track database, HURDAT2. It covers 1,988 systems over 175 seasons (1,787 of them named-storm strength), in the North Atlantic, the Gulf of Mexico and the Caribbean. Winds are maximum sustained 1-minute winds in knots (kt), pressures are in millibars (mb), and accumulated cyclone energy (ACE) is in units of 10^4 kt^2.
 
 This is a frozen snapshot taken on 2026-11-22 of the HURDAT2 version released on 23 September 2026 (file `hurdat2-1851-2025-092326.txt`, covering 1851 to the 2025 season). NHC revises HURDAT2 every spring after each season and from its ongoing reanalysis of old seasons, so later versions will differ slightly.

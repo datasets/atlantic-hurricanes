@@ -1,7 +1,7 @@
 {
   "name": "atlantic-hurricanes",
-  "title": "Atlantic Hurricanes 1851-2025 (NOAA HURDAT2)",
-  "description": "Every known Atlantic tropical and subtropical cyclone from 1851 to 2025, from the NOAA National Hurricane Center's best-track database (HURDAT2, version of 23 September 2026). Three tables: one row per storm (peak wind, lowest pressure, peak Saffir-Simpson category, accumulated cyclone energy), one row per season (named storms, hurricanes, major hurricanes, ACE) and the full six-hourly track. Counts before satellites (about 1966) miss short-lived and remote storms, so long-run trends in counts are not like-for-like.",
+  "title": "Atlantic Hurricanes, 1851–2025 (NOAA HURDAT2)",
+  "description": "Atlantic tropical and subtropical cyclones, with storm summaries, seasonal totals and six-hourly tracks. Frozen NOAA HURDAT2 release, September 2026, covering 1851–2025. Earlier records miss storms, so long-run counts are not directly comparable.",
   "status": "structured",
   "version": "2025.0.0",
   "licenses": [

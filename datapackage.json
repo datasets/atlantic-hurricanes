@@ -293,9 +293,9 @@
             "type": "text",
             "staticData": [
               {
-                "year": 1966,
+                "year": 1971.8,
                 "ace": 76,
-                "label": "1966–94 average: 76"
+                "label": "Average: 76"
               }
             ],
             "x": "year",
@@ -303,7 +303,7 @@
             "text": "label",
             "fontSize": 11,
             "textAnchor": "start",
-            "dy": -36
+            "dy": -8
           },
           {
             "type": "text",
@@ -325,17 +325,17 @@
             "type": "text",
             "staticData": [
               {
-                "year": 2025,
+                "year": 2012.7,
                 "ace": 135,
-                "label": "1995–2025 average: 135"
+                "label": "Average: 135"
               }
             ],
             "x": "year",
             "y": "ace",
             "text": "label",
             "fontSize": 11,
-            "textAnchor": "end",
-            "dy": -60
+            "textAnchor": "start",
+            "dy": -8
           }
         ]
       }

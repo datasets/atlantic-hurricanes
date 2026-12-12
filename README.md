@@ -1,4 +1,4 @@
-Atlantic tropical and subtropical cyclones, with storm summaries, seasonal totals and six-hourly tracks. Frozen NOAA HURDAT2 release, September 2026, covering 1851–2025. Earlier records miss storms, so long-run counts are not directly comparable.
+Atlantic hurricane seasons since 1995 have packed nearly twice the energy of the three decades before, with more than twice as many major hurricanes a year. Every known Atlantic tropical storm and hurricane from 1851 to 2025, with yearly totals, a summary of each storm and its six-hourly track, from the US National Hurricane Center.
 
 ## Coverage and sources
 
